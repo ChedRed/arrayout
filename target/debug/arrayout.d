@@ -1,1 +1,1 @@
-/home/chedred/Coding/Rust/arrayout/target/debug/arrayout: /home/chedred/Coding/Rust/arrayout/src/main.rs
+/Users/ryanchou/Desktop/None/CodingRelatedFiles/Rust/arrayout/target/debug/arrayout: /Users/ryanchou/Desktop/None/CodingRelatedFiles/Rust/arrayout/src/main.rs
