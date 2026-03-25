@@ -5,24 +5,18 @@ struct Vertex {
     color: [f32; 4],
 }
 
-fn main() {
-    let indices: Box<[u32]> = vec![0, 1, 2, 3, 3, 4, 4, 5, 6, 7].into_boxed_slice();
+fn process_object(name: &str, indices: Box<[u32]>, vertices: Box<[Vertex]>, center: [f32; 2]){
     let indices_length: u32 = indices.len() as u32;
-    
-    let vertices: Box<[Vertex]> = vec![
-        Vertex {position: [-5.0, -5.0], color: [0.1, 0.1, 0.1, 1.0]},
-        Vertex {position: [10.0, -5.0], color: [0.1, 0.1, 0.1, 1.0]},
-        Vertex {position: [-5.0, 10.0], color: [0.1, 0.1, 0.1, 1.0]},
-        Vertex {position: [10.0, 10.0], color: [0.1, 0.1, 0.1, 1.0]},
-        Vertex {position: [0.0, 0.0], color: [0.4, 0.4, 0.4, 1.0]},
-        Vertex {position: [0.0, 10.0], color: [0.4, 0.4, 0.4, 1.0]},
-        Vertex {position: [10.0, 0.0], color: [0.4, 0.4, 0.4, 1.0]},
-        Vertex {position: [10.0, 10.0], color: [0.4, 0.4, 0.4, 1.0]}
-    ].into_boxed_slice();
-    
     let vertices_length: u32 = vertices.len() as u32;
     
-    let mut bytes: Vec<u8> = Vec::with_capacity(4*(6*8+1));
+    let mut bytes: Vec<u8> = Vec::with_capacity(4*(6*(vertices.len())+indices.len()+4));
+    
+    for i in 0..2 {
+        let new_bytes: [u8; 4] = center[i].to_be_bytes();
+        for j in 0..4 {
+            bytes.push(new_bytes[j]);
+        }
+    }
     
     let indices_bytes: [u8; 4] = indices_length.to_be_bytes();
     for j in 0..4 {
@@ -57,6 +51,31 @@ fn main() {
         }
     }
     
-    let _ = fs::write("beans.bin", bytes);
-    println!("buh");
+    let _ = fs::write(name, bytes);
+}
+
+fn main() {
+    let car_indices: Box<[u32]> = vec![0, 1, 2, 3].into_boxed_slice();
+    let car_vertices: Box<[Vertex]> = vec![
+        Vertex {position: [0., 0.], color: [0.1, 0., 0., 1.]},
+        Vertex {position: [1., 0.], color: [0.1, 0., 0., 1.]},
+        Vertex {position: [0., 2.], color: [1., 0., 0., 1.]},
+        Vertex {position: [1., 2.], color: [1., 0., 0., 1.]},
+    ].into_boxed_slice();
+    let car_center: [f32; 2] = [0.5, 1.];
+    process_object("car_0.vec", car_indices, car_vertices, car_center);
+    
+    let map_indices: Box<[u32]> = vec![0, 1, 2, 3, 3, 4, 4, 5, 6, 7].into_boxed_slice();
+    let map_vertices: Box<[Vertex]> = vec![
+        Vertex {position: [-5.0, -5.0], color: [0.1, 0.1, 0.1, 1.0]},
+        Vertex {position: [10.0, -5.0], color: [0.1, 0.1, 0.1, 1.0]},
+        Vertex {position: [-5.0, 10.0], color: [0.1, 0.1, 0.1, 1.0]},
+        Vertex {position: [10.0, 10.0], color: [0.1, 0.1, 0.1, 1.0]},
+        Vertex {position: [0.0, 0.0], color: [0.4, 0.4, 0.4, 1.0]},
+        Vertex {position: [0.0, 10.0], color: [0.4, 0.4, 0.4, 1.0]},
+        Vertex {position: [10.0, 0.0], color: [0.4, 0.4, 0.4, 1.0]},
+        Vertex {position: [10.0, 10.0], color: [0.4, 0.4, 0.4, 1.0]},
+    ].into_boxed_slice();
+    let map_center: [f32; 2] = [0., 0.];
+    process_object("map_0.vec", map_indices, map_vertices, map_center);
 }
