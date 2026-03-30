@@ -58,12 +58,12 @@ fn main() {
     let car_indices: Box<[u32]> = vec![0, 1, 2, 3].into_boxed_slice();
     let car_vertices: Box<[Vertex]> = vec![
         Vertex {position: [0., 0.], color: [0.1, 0., 0., 1.]},
-        Vertex {position: [1., 0.], color: [0.1, 0., 0., 1.]},
-        Vertex {position: [0., 2.], color: [1., 0., 0., 1.]},
-        Vertex {position: [1., 2.], color: [1., 0., 0., 1.]},
+        Vertex {position: [2., 0.], color: [1., 0., 0., 1.]},
+        Vertex {position: [0., 1.], color: [0.1, 0., 0., 1.]},
+        Vertex {position: [2., 1.], color: [1., 0., 0., 1.]},
     ].into_boxed_slice();
-    let car_center: [f32; 2] = [0.5, 1.];
-    process_object("car_0.vec", car_indices, car_vertices, car_center);
+    let car_center: [f32; 2] = [1., 0.5];
+    process_object("out/car_0.vec", car_indices, car_vertices, car_center);
     
     let map_indices: Box<[u32]> = vec![0, 1, 2, 3, 3, 4, 4, 5, 6, 7].into_boxed_slice();
     let map_vertices: Box<[Vertex]> = vec![
@@ -77,5 +77,5 @@ fn main() {
         Vertex {position: [10.0, 10.0], color: [0.4, 0.4, 0.4, 1.0]},
     ].into_boxed_slice();
     let map_center: [f32; 2] = [0., 0.];
-    process_object("map_0.vec", map_indices, map_vertices, map_center);
+    process_object("out/map_0.vec", map_indices, map_vertices, map_center);
 }
