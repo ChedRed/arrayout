@@ -1,8 +1,22 @@
 use std::fs;
 
+struct Point {
+    position: [f32; 2],
+}
+
 struct Vertex {
     position: [f32; 2],
     color: [f32; 4],
+}
+
+struct Wheel {
+    position: [f32; 2],
+    rotation: f32,
+    base: f32,
+    diameter: f32,
+    friction: f32,
+    powered: bool,
+    steering: bool, // stimulus packet article
 }
 
 fn process_map(name: &str, indices: Box<[u32]>, vertices: Box<[Vertex]>){
@@ -114,7 +128,10 @@ fn main() {
         Vertex {position: [2., 1.], color: [1., 0., 0., 1.]},
     ].into_boxed_slice();
     let car_center: [f32; 2] = [1., 0.5];
-    process_object("../rageriders/src/vectors/car_0.vec", car_indices, car_vertices, car_center);
+    let car_wheels: Box<[Wheel]> = vec![
+        Wheel {position: [0., 0.], rotation: 90., base: 0.2, diameter: 0.6, friction: 1., powered: false, steering: true},
+    ].into_boxed_slice();
+    process_object("out/car_0.vec", car_indices, car_vertices, car_center);
     
     let map_indices: Box<[u32]> = vec![0, 1, 2, 3, 3, 4, 4, 5, 6, 7].into_boxed_slice();
     let map_vertices: Box<[Vertex]> = vec![
