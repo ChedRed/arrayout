@@ -5,4 +5,5 @@ edition = "2024"
 
 [dependencies]
 bytemuck = "1.25.0"
+eframe = "0.37.0"
 fs = "0.0.5"

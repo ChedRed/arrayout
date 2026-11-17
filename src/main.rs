@@ -1,12 +1,15 @@
 pub mod maker;
 pub mod utils;
 
+use eframe::App;
 use maker::{Maker, car::Wheel};
 use utils::Vertex;
 
 use crate::utils::Point;
 
 fn main() {
+    eframe::run_native("Array Out", , app_creator)
+
     let mut maker = Maker::new();
 
     let map_indices: Box<[u32]> =
