@@ -8,7 +8,7 @@ use utils::Vertex;
 use crate::utils::Point;
 
 fn main() {
-    eframe::run_native("Array Out", , app_creator)
+    // eframe::run_native("Array Out", , app_creator)
 
     let mut maker = Maker::new();
 
