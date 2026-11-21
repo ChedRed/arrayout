@@ -5,7 +5,7 @@ use eframe::App;
 use maker::{Maker, car::Wheel};
 use utils::Vertex;
 
-use crate::utils::Point;
+use crate::{maker::car::CarPrefs, utils::Point};
 
 fn main() {
     // eframe::run_native("Array Out", , app_creator)
@@ -145,70 +145,185 @@ fn main() {
         map_collider_points,
     );
 
-    let car_indices: Box<[u32]> = vec![0, 1, 2, 3].into_boxed_slice();
+    let car_values: CarPrefs = CarPrefs {
+        name: "MK-1",
+        desc: "The debug car that has been put through heaven and hell.",
+    };
+    let car_indices: Box<[u32]> = vec![
+        3, 2, 1, 0, 0, 4, 6, 5, 5, 7, 7, 8, 1, 9, 9, 10, 10, 11, 2, 12, 12, 13, 13, 3, 14, 15,
+    ]
+    .into_boxed_slice();
     let car_vertices: Box<[Vertex]> = vec![
         Vertex {
+            // 0
             position: (0., 0.),
-            color: (0.5, 0., 0., 1.),
-        },
-        Vertex {
-            position: (2., 0.),
             color: (1., 0., 0., 1.),
         },
         Vertex {
+            // 1
+            position: (2.4, 0.),
+            color: (1., 0., 0., 1.),
+        },
+        Vertex {
+            // 2
             position: (0., 1.),
+            color: (1., 0., 0., 1.),
+        },
+        Vertex {
+            // 3
+            position: (2.4, 1.),
+            color: (1., 0., 0., 1.),
+        },
+        Vertex {
+            // 4
+            position: (0.2, -0.2),
             color: (0.5, 0., 0., 1.),
         },
         Vertex {
-            position: (2., 1.),
-            color: (1., 0., 0., 1.),
+            // 5
+            position: (0.6, -0.2),
+            color: (0.5, 0., 0., 1.),
+        },
+        Vertex {
+            // 6
+            position: (0.8, 0.),
+            color: (0.5, 0., 0., 1.),
+        },
+        Vertex {
+            // 7
+            position: (2.4 - 0.8, 0.),
+            color: (0.5, 0., 0., 1.),
+        },
+        Vertex {
+            // 8
+            position: (2.4 - 0.6, -0.2),
+            color: (0.5, 0., 0., 1.),
+        },
+        Vertex {
+            // 9
+            position: (2.4 - 0.2, -0.2),
+            color: (0.5, 0., 0., 1.),
+        },
+        Vertex {
+            // 10
+            position: (0.2, 1.2),
+            color: (0.5, 0., 0., 1.),
+        },
+        Vertex {
+            // 11
+            position: (0.6, 1.2),
+            color: (0.5, 0., 0., 1.),
+        },
+        Vertex {
+            // 12
+            position: (0.8, 1.),
+            color: (0.5, 0., 0., 1.),
+        },
+        Vertex {
+            // 13
+            position: (2.4 - 0.8, 1.),
+            color: (0.5, 0., 0., 1.),
+        },
+        Vertex {
+            // 14
+            position: (2.4 - 0.6, 1.2),
+            color: (0.5, 0., 0., 1.),
+        },
+        Vertex {
+            // 15
+            position: (2.4 - 0.2, 1.2),
+            color: (0.5, 0., 0., 1.),
         },
     ]
     .into_boxed_slice();
     let car_wheels: Box<[Wheel]> = vec![
         Wheel {
-            position: (0., 0.),
+            position: (0.4, -0.15),
             rotation: 0.,
             range: (0., 0.),
             base: 0.2,
-            diameter: 0.6,
-            friction: 0.7,
-            power: 1.,
+            diameter: 0.3,
+            friction: 3.6,
+            power: 24.,
+            locks: true,
         },
         Wheel {
-            position: (2., 0.),
+            position: (2.0, -0.15),
             rotation: 0.,
-            range: (-30., 30.),
+            range: (-35., 35.),
             base: 0.2,
-            diameter: 0.6,
-            friction: 0.7,
+            diameter: 0.3,
+            friction: 3.6,
             power: 0.,
+            locks: false,
         },
         Wheel {
-            position: (0., 1.),
+            position: (0.4, 1.15),
             rotation: 0.,
             range: (0., 0.),
             base: 0.2,
-            diameter: 0.6,
-            friction: 0.7,
-            power: 1.,
+            diameter: 0.3,
+            friction: 3.6,
+            power: 24.,
+            locks: true,
         },
         Wheel {
-            position: (2., 1.),
+            position: (2.0, 1.15),
             rotation: 0.,
-            range: (-30., 30.),
+            range: (-35., 35.),
             base: 0.2,
-            diameter: 0.6,
-            friction: 0.7,
+            diameter: 0.3,
+            friction: 3.6,
             power: 0.,
+            locks: false,
         },
     ]
     .into_boxed_slice();
     let car_collider: Box<[Point]> = vec![
         Point { position: (0., 0.) },
-        Point { position: (2., 0.) },
+        Point {
+            position: (2.4, 0.),
+        },
         Point { position: (0., 1.) },
-        Point { position: (2., 1.) },
+        Point {
+            position: (2.4, 1.),
+        },
+        Point {
+            position: (0.2, -0.2),
+        },
+        Point {
+            position: (0.6, -0.2),
+        },
+        Point {
+            position: (0.8, 0.),
+        },
+        Point {
+            position: (2.4 - 0.8, 0.),
+        },
+        Point {
+            position: (2.4 - 0.6, -0.2),
+        },
+        Point {
+            position: (2.4 - 0.2, -0.2),
+        },
+        Point {
+            position: (0.2, 1.2),
+        },
+        Point {
+            position: (0.6, 1.2),
+        },
+        Point {
+            position: (0.8, 1.),
+        },
+        Point {
+            position: (2.4 - 0.8, 1.),
+        },
+        Point {
+            position: (2.4 - 0.6, 1.2),
+        },
+        Point {
+            position: (2.4 - 0.2, 1.2),
+        },
     ]
     .into_boxed_slice();
 
@@ -218,6 +333,7 @@ fn main() {
         car_vertices,
         car_collider,
         car_wheels,
+        car_values,
     );
 
     maker.process();

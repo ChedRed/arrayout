@@ -9,7 +9,12 @@
 //   u32: wheels len (d)
 //   f32 * 8 * d + (u8 * d): wheels
 
-use crate::utils::{Point, Vertex, push_byte, push_f32, push_u32};
+use crate::utils::{Point, Vertex, push_byte, push_f32, push_str, push_u32};
+
+pub struct CarPrefs {
+    pub name: &'static str,
+    pub desc: &'static str,
+}
 
 pub struct Wheel {
     pub position: (f32, f32),
@@ -19,6 +24,7 @@ pub struct Wheel {
     pub diameter: f32,
     pub friction: f32,
     pub power: f32,
+    pub locks: bool,
 }
 
 pub struct Car {
@@ -26,6 +32,7 @@ pub struct Car {
     vertices: Box<[Vertex]>,
     collider: Box<[Point]>,
     wheels: Box<[Wheel]>,
+    prefs: CarPrefs,
 }
 
 impl Car {
@@ -34,12 +41,14 @@ impl Car {
         vertices: Box<[Vertex]>,
         collider: Box<[Point]>,
         wheels: Box<[Wheel]>,
+        prefs: CarPrefs,
     ) -> Self {
         Self {
             indices,
             vertices,
             collider,
             wheels,
+            prefs,
         }
     }
 
@@ -90,7 +99,12 @@ impl Car {
             push_f32(&mut bytes, wheel.friction);
 
             push_f32(&mut bytes, wheel.power);
+            push_byte(&mut bytes, wheel.locks as u8);
         }
+
+        push_u32(&mut bytes, self.prefs.name.len() as u32);
+        push_str(&mut bytes, self.prefs.name);
+        push_str(&mut bytes, self.prefs.desc);
 
         bytes
     }

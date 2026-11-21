@@ -6,7 +6,10 @@ use std::fs;
 use car::{Car, Wheel};
 use map::Map;
 
-use crate::utils::{Point, Vertex};
+use crate::{
+    maker::car::CarPrefs,
+    utils::{Point, Vertex},
+};
 
 pub struct Maker {
     maps: Vec<(String, Map, Option<Vec<u8>>)>,
@@ -43,9 +46,13 @@ impl Maker {
         vertices: Box<[Vertex]>,
         collider: Box<[Point]>,
         wheels: Box<[Wheel]>,
+        prefs: CarPrefs,
     ) {
-        self.cars
-            .push((dst, Car::new(indices, vertices, collider, wheels), None));
+        self.cars.push((
+            dst,
+            Car::new(indices, vertices, collider, wheels, prefs),
+            None,
+        ));
     }
 
     pub fn process(&mut self) {
